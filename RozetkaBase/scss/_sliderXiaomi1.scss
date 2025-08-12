@@ -1,0 +1,153 @@
+// ======================sliderXiaomiOne==============================
+
+[class*="rz-slr1__in"] {
+  display: none;
+}
+
+label[class*="rz-slr1__"] {
+  cursor: pointer;
+}
+
+.rz-slr1 {
+  position: relative;
+  // padding: toRem(16);
+  text-align: center;
+  // max-width: 1024px;
+  // margin: 0 auto;
+}
+.rz-slr1__in {
+}
+.rz-slr1__slrs {
+  // &:not(:last-child) {
+  //   margin-bottom: toRem(16);
+  // }
+}
+
+.rz-slr1__flw {
+  width: 100%;
+  overflow: hidden;
+}
+.rz-slr1__inner {
+  display: flex;
+  align-items: center;
+  width: 300%;
+
+  transition: all 800ms cubic-bezier(0.77, 0, 0.175, 1);
+}
+.rz-slr1__sld {
+  position: relative;
+  width: 100%;
+}
+.rz-slr1__sld:nth-child(1) {
+  .rz-slr1__txt {
+    grid-column: 2;
+    text-align: right;
+    margin-left: auto;
+  }
+}
+
+.rz-slr1__ttl:not(:last-child) {
+  margin-bottom: toRem(30);
+}
+
+.rz-slr1__ibg {
+  position: relative;
+  flex: 0 1 50%;
+  display: flex;
+  padding-bottom: 50%;
+  overflow: hidden;
+}
+.rz-slr1__ibg img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.rz-slr1__box {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+}
+
+.rz-slr1__txt {
+  @include adaptiveValue("padding", 24, 8);
+  // width: 60%;
+  color: #dcdcdc;
+  @include adaptiveValue("font-size", 24, 10);
+  font-weight: 700;
+  text-align: left;
+}
+#sw1:checked ~ .rz-slr1__slrs .rz-slr1__inner {
+  margin-left: 0%;
+}
+#sw2:checked ~ .rz-slr1__slrs .rz-slr1__inner {
+  margin-left: -100%;
+}
+#sw3:checked ~ .rz-slr1__slrs .rz-slr1__inner {
+  margin-left: -200%;
+}
+
+.rz-slr1__dts {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 4%;
+  // @include adaptiveValue("padding-top", 32, 16);
+  display: flex;
+  gap: toRem(16);
+  align-items: center;
+  justify-content: center;
+}
+.rz-slr1__dt {
+  display: inline-block;
+  padding: toRem(4);
+  border: toRem(1) solid;
+  border-color: transparent;
+  border-radius: 50%;
+  // opacity: 0.6;
+  transition: all 0.3s;
+}
+
+.rz-slr1__point {
+  background-color: #ffffff80;
+}
+.rz-slr1__dt:hover {
+  border-color: #cacaca;
+  // opacity: 1;
+}
+.rz-slr1__point {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  box-shadow: 2px 2px 7px #00000080;
+}
+#sw1:checked ~ .rz-slr1__dts label:nth-child(1),
+#sw2:checked ~ .rz-slr1__dts label:nth-child(2),
+#sw3:checked ~ .rz-slr1__dts label:nth-child(3) {
+  // opacity: 1;
+  border-color: #cacaca;
+}
+
+@media (min-width: toEm(576)) {
+  .rz-slr1__txt {
+    width: 60%;
+  }
+  .rz-slr1__dt {
+    padding: toRem(6);
+  }
+  .rz-slr1__point {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+  }
+}
+
+@media (min-width: toEm(768)) {
+}

@@ -1,0 +1,136 @@
+// ======================verticalSlider=============================
+
+.rz-a__bottom {
+  display: flex;
+  gap: toRem(24);
+  align-items: start;
+  @include adaptiveValue("padding-bottom", 96, 32);
+  @include adaptiveValue("padding-left", 200, 16);
+  @include adaptiveValue("padding-right", 200, 16);
+}
+.rz-a__slider {
+  flex: 0 1 80%;
+}
+.rz-slider {
+  overflow: hidden;
+}
+.rz-slider__slides {
+  width: 200%;
+  height: 100%;
+  display: flex;
+}
+.rz-slider__input {
+  position: absolute;
+  visibility: hidden;
+}
+.rz-slider__slide {
+  width: 50%;
+  transition: all 0.6s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.rz-slider__pl {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background-color: $white;
+  opacity: 0;
+  visibility: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.5s ease;
+}
+.rz-slider__prom {
+}
+.rz-slider__pl::after {
+  position: absolute;
+  content: "";
+  width: 16px;
+  height: 16px;
+  background: url("https://content.rozetka.com.ua/files/images/original/459559727.png") center / contain no-repeat;
+  z-index: 2;
+}
+.s1 {
+}
+.rz-slider__img {
+  // opacity: 0;
+  // visibility: hidden;
+}
+
+.rz-img {
+}
+.rz-a__nav {
+  flex: 0 1 20%;
+  display: flex;
+  flex-direction: column;
+  gap: toRem(24);
+}
+.rz-nav {
+}
+
+.rz-nav__bar {
+  position: relative;
+  flex: 0 1 20%;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.4s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rz-nav__pl {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: $white;
+  opacity: 0;
+  visibility: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.5s ease;
+}
+.rz-nav__pl::after {
+  position: absolute;
+  content: "";
+  width: 10px;
+  height: 10px;
+  background: url("https://content.rozetka.com.ua/files/images/original/459559727.png") center / contain no-repeat;
+  z-index: 2;
+}
+
+#r1:checked ~ .s1 {
+  margin-left: 0;
+}
+#r2:checked ~ .s1 {
+  margin-left: -50%;
+}
+
+// #r2:checked ~ .rz-nav__bar {
+//   padding: 0;
+// }
+
+@media (max-width: toEm(991.98)) {
+  .rz-a__bottom {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .rz-a__nav {
+    flex-direction: row;
+  }
+}
+
+@media (any-hover: hover) {
+  .rz-slider__slide:hover .rz-slider__pl,
+  .rz-nav__bar:hover .rz-nav__pl {
+    opacity: 0.6;
+    visibility: visible;
+  }
+}

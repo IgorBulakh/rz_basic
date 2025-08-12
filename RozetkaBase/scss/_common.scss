@@ -1,0 +1,431 @@
+@use "sass:math";
+@import "_mixins";
+
+// Мінімальна ширина сторінки
+$minWidth: 320;
+// Ширина полотна (макету)
+$maxWidth: 1920;
+// Ширина обмежуючого контейнера (0 = немає обмеження)
+$maxWidthContainer: 1536;
+// Загальний відступ у контейнера
+// (30 = по 15px ліворуч і праворуч, 0 = немає відступу)
+$containerPadding: 30;
+// Ширина спрацьовування першого брейкпоінту
+$containerWidth: $maxWidthContainer + $containerPadding;
+
+$white: #ffffff;
+$black: #000000;
+$text: #03183f;
+$bgr: #f6f6f6;
+$accent: #005ca9;
+$accent100: #b0d2e7;
+
+// =======================prefers-color-scheme=======================
+
+// @media (prefers-color-scheme: dark) {
+//   background-color: $black;
+//   color: $white;
+// }
+
+// @media (prefers-color-scheme: light) {
+//   background-color: $white;
+//   color: $black;
+// }
+// ======================prefers-color-scheme========================
+
+// ======================google translate========================
+// alt + shift + T
+// ======================google translate========================
+// ======================breakpoints========================
+// 320px
+// 425px
+// 576px
+// 768px
+// 992px
+// ======================breakpoints========================
+
+// =======================all class and shablons===========
+// picture - pctr
+// backdrop - bg
+// block - bl
+// note - nt
+// -------------------------------------
+// =====================text-gradient===================
+// h1 {
+//   font-size: 48px;
+//   font-weight: bold;
+//   background: linear-gradient(90deg, #ff7e5f, #feb47b);
+//   -webkit-background-clip: text;
+//   -webkit-text-fill-color: transparent;
+// }
+// -------------------------------------
+
+// =====================text-shadow===================
+// filter: drop-shadow(3px 3px 5px #00000080);
+// text-shadow: 2px 4px 5px #00000080;
+// box-shadow: 5px 5px 5px #0000004d;  //--x, y, blure--//
+
+// -------------------------------------
+// ™ ®
+// -webkit
+// -ms
+// -o-object
+// -------------------------------------
+
+// .rz-brd {
+//   border-radius: toRem(20);
+//   overflow: hidden;
+// }
+// -------------------------------------
+
+// =====================padding===================
+// @include adaptiveValue("padding-left", 20, 5, 0, 619.98, 319.98);
+.rz-pddngX {
+  @include adaptiveValue("padding-inline", 24, 8);
+}
+.rz-pddngY {
+  @include adaptiveValue("padding-block", 24, 8);
+}
+// .rz-rlt {
+//   position: relative;
+//   @include adaptiveValue("padding-top", 36, 16);
+//   @include adaptiveValue("padding-bottom", 36, 16);
+// }
+// =====================text===================
+.rz-ttl {
+  @include adaptiveValue("font-size", 40, 24);
+  line-height: 1.2;
+  font-weight: 700;
+  text-transform: uppercase;
+  &--big {
+    @include adaptiveValue("font-size", 56, 32);
+  }
+  &--small {
+    @include adaptiveValue("font-size", 24, 16);
+  }
+}
+
+// .rz-txt {
+//   @include adaptiveValue("font-size", 24, 16);
+// }
+// .rz-txt-m {
+//   @include adaptiveValue("font-size", 32, 16);
+// }
+
+// @include adaptiveValue("font-size", 24, 16, 0, 767.98, 319.98);
+// @media (min-width: toEm(768)) {
+// @include adaptiveValue("font-size", 24, 16, 0, 1535.98, 767.98);
+// }
+
+// & > * {
+//   @include adaptiveValue("margin-bottom", 24, 16);
+//   &:last-child {
+//     margin-bottom: 0;
+//   }
+// }
+
+// position: absolute;
+// width: 100%;
+// height: 100%;
+// top: 0;
+// left: 0;
+// display: grid;
+// grid-template-columns: 10% 1fr 60%;
+// =====================gradient===================
+// .rz-gradient {
+//   background: -webkit-linear-gradient(0deg, #ff0000 20%, #ffff00, #13ff00, #3ecfda, #494cb8 80%);
+//   -webkit-background-clip: text;
+//   -webkit-text-fill-color: transparent;
+//   color: transparent;
+//   background-size: 100%;
+// }
+
+// &::before {
+//   position: absolute;
+//   content: "";
+//   width: 100%;
+//   height: 100%;
+//   bottom: 0;
+//   left: 0;
+//   background: linear-gradient(0deg, #000000 0%, #00000000 25%);
+//   z-index: 2;
+// }
+
+// filter: brightness(0) invert(1);
+// =====================image===================
+.rz-img {
+  vertical-align: top;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+}
+
+//.rz-ibg
+.rz-ibg {
+  position: relative;
+  display: block;
+  overflow: hidden;
+
+  img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    object-fit: cover;
+    // opacity: 0;
+    // animation: slideShow 1.2s linear infinite;
+    // &:nth-child(1) {
+    //   animation-delay: 0s;
+    // }
+    // &:nth-child(2) {
+    //   animation-delay: 0.3s;
+    // }
+    // &:nth-child(3) {
+    //   animation-delay: 1s;
+    // }
+    // &:nth-child(4) {
+    //   animation-delay: 1.5s;
+    // }
+  }
+  // @keyframes slideShow {
+  //   0% {
+  //     opacity: 0;
+  //   }
+  //   12.5% {
+  //     opacity: 1;
+  //   }
+  //   37.5% {
+  //     opacity: 1;
+  //   }
+  //   50% {
+  //     opacity: 0;
+  //   }
+  //   100% {
+  //     opacity: 0;
+  //   }
+  // }
+
+  // &--grdnt {
+  //   &::before,
+  //   &::after {
+  //     position: absolute;
+  //     content: "";
+  //     width: 100%;
+  //     height: 100%;
+  //     top: 0;
+  //     z-index: 2;
+  //   }
+  //   &::before {
+  //     background: linear-gradient(90deg, #000000 0%, #ffffff00 30%);
+  //     left: 0;
+  //   }
+  //   &::after {
+  //     background: linear-gradient(90deg, #00000000 70%, #000000 100%);
+  //     right: 0;
+  //   }
+  // }
+}
+
+.rz-bg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+
+  img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    object-fit: cover;
+  }
+}
+
+// .rz-combo {
+//   img {
+//     &:nth-child(1) {
+//       @media (min-width: toEm(768)) {
+//         display: none;
+//       }
+//     }
+//     &:nth-child(2) {
+//       display: none;
+//       @media (min-width: toEm(768)) {
+//         display: block;
+//       }
+//     }
+//   }
+// }
+
+// =====================video===================
+// .rz-video {
+// }
+.rz-block__video {
+  width: 100%;
+  video {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    display: block;
+  }
+}
+// .rz-block {
+//   .rz-block__video .rz-block {
+//     &__video {
+//       width: 100%;
+
+//       video {
+//         width: 100%;
+//       }
+//     }
+//   }
+// }
+
+// .rz-bgColor {
+//   @include adaptiveValue("padding-left", 100, 8);
+//   @include adaptiveValue("padding-right", 100, 8);
+//   &::before {
+//     position: absolute;
+//     content: "";
+//     width: 100%;
+//     height: 100%;
+//     top: 0;
+//     left: 0;
+//     background: url("https://content1.rozetka.com.ua/files/images/original/458621965.jpg") bottom / cover no-repeat;
+//   }
+// }
+
+// .rz-li {
+//   position: relative;
+//   padding-left: 16px;
+//   text-align: start;
+//   &::before {
+//     position: absolute;
+//     content: "";
+//     width: 8px;
+//     height: 8px;
+//     border-radius: 50%;
+//     background-color: $text;
+//     left: 0;
+//     top: 50%;
+//     transform: translateY(-50%);
+//   }
+// }
+// =====================counter===================
+// ul {
+//   counter-reset: item; /* Початок лічильника */
+// }
+
+// li::before {
+//   content: counter(item) ". "; /* Вставка нумерації перед елементами */
+//   counter-increment: item;
+// }
+// =====================table===================
+
+// .rz-f {
+//   // .rz-f__table
+//   &__table {
+//     border-collapse: collapse;
+//     th,
+//     td {
+//       padding: 10px;
+//       // border: 1px solid #2a2a2a;
+//     }
+//   }
+//   // .rz-f__head
+//   &__head {
+//   }
+//   // .rz-f__thhead
+//   &__thhead {
+//   }
+//   // .rz-f__htxt
+//   &__htxt {
+//   }
+//   // .rz-f__image
+//   &__image {
+//   }
+//   // .rz-f__body
+//   &__body {
+//     tr {
+//       &:nth-child(even) {
+//         .rz-f__tdbody {
+//           &:nth-child(even) {
+//             background-color: hsla(31, 100%, 92%, 0.8);
+//           }
+//           &:nth-child(2n + 3) {
+//             background-color: hsla(31, 100%, 84%, 0.8);
+//           }
+//         }
+//       }
+//     }
+//   }
+//   // .rz-f__tdbody
+//   &__tdbody {
+//     &:nth-child(even) {
+//       background-color: #ffead4;
+//     }
+//     &:nth-child(2n + 3) {
+//       background-color: #ffd8af;
+//     }
+//   }
+//   // .rz-f__tdtxt
+//   &__tdtxt {
+//   }
+// }
+
+// ------------percent-
+// .rz-percent {
+//   position: relative;
+//   // width: 100%;
+//   // height: 100%;
+//   background-color: $black;
+//   z-index: 2;
+//   // .rz-percent__tm
+//   &__tm {
+//     position: absolute;
+//     width: 100%;
+//     height: 100%;
+//     opacity: 0;
+//     animation: scaleAnimation 5s infinite;
+//     &:nth-child(1) {
+//       animation-delay: 0s;
+//     }
+//     &:nth-child(2) {
+//       animation-delay: 1s;
+//     }
+//     &:nth-child(3) {
+//       animation-delay: 2s;
+//     }
+//     &:nth-child(4) {
+//       animation-delay: 3s;
+//     }
+//     &:nth-child(5) {
+//       animation-delay: 4s;
+//     }
+//   }
+//   // .rz-percent__image
+//   &__image {
+//   }
+//   // .rz-percent__img
+//   &__img {
+//   }
+//   @keyframes scaleAnimation {
+//     0% {
+//       opacity: 0;
+//     }
+//     25% {
+//       opacity: 1;
+//     }
+//     50% {
+//       opacity: 0;
+//     }
+//     100% {
+//       opacity: 0;
+//     }
+//   }
+// }

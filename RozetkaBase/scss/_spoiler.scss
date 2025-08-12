@@ -1,0 +1,416 @@
+// ------------spoller-
+[class*="rz-input"] {
+  display: none;
+}
+
+.rz-wrapper {
+  width: 100%;
+  // min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.rz-container {
+  // height: 400px;
+}
+.rz-box {
+  // position: relative;
+  overflow: hidden;
+  box-shadow: 0px 10px 16px -5px rgba(0, 0, 0, 0.8);
+  border: 2px solid;
+  border-radius: 1rem;
+  &:not(:last-child) {
+    margin-bottom: 10px;
+  }
+}
+.rz-hero {
+}
+.rz-card {
+  position: relative;
+  // margin: 10px 0;
+  // height: 50px;
+  display: flex;
+  align-items: flex-start;
+  cursor: pointer;
+  background-size: cover;
+  // overflow: hidden;
+  transition: 0.6s cubic-bezier(0.28, -0.03, 0, 0.99);
+  background-color: $accent100;
+}
+// .rz-card::before {
+//   position: absolute;
+//   content: "";
+//   background: url("https://content2.rozetka.com.ua/files/images/original/534927611.png") center/ contain no-repeat;
+//   right: 15px;
+//   top: 50%;
+//   transform: translateY(-50%) rotate(180deg);
+//   width: 10px;
+//   height: 10px;
+//   transition: transform 0.3s;
+// }
+.rz-card > .rz-row {
+  color: $bgr;
+  // padding: 20px;
+}
+.rz-card > .rz-row > .rz-icon {
+  // position: relative;
+  // width: 50px;
+  // height: 50px;
+  // display: flex;
+  // align-items: center;
+  // justify-content: center;
+  // padding: 15px;
+  // background-color: $black;
+  // color: $white;
+  // border-radius: 50%;
+}
+.rz-card > .rz-row > .rz-description {
+  // width: 80%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  // min-height: 80px;
+  opacity: 0;
+  transform: translateY(30px);
+  transition-delay: 0.3s;
+  transition: all 0.3s ease;
+}
+.rz-row {
+}
+.rz-icon {
+  position: relative;
+  // width: 50px;
+  // height: 50px;
+  display: flex;
+  align-items: center;
+  // justify-content: center;
+  padding: 10px;
+  // background-color: $black;
+  color: $white;
+  text-align: left;
+  // border-radius: 50%;
+}
+
+.rz-icon::before {
+  position: absolute;
+  content: "";
+  background: url("https://content2.rozetka.com.ua/files/images/original/534927611.png") center/ contain no-repeat;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%) rotate(180deg);
+  width: 10px;
+  height: 10px;
+  transition: transform 0.3s;
+}
+
+.rz-description {
+  text-align: left;
+  padding: 10px;
+}
+.rz-h1 {
+  text-transform: uppercase;
+  font-weight: 700;
+}
+.rz-p {
+  padding: 5px;
+}
+.rz-input:checked + .rz-card {
+  // height: 200px;
+}
+.rz-input:checked + .rz-card > .rz-row > .rz-icon::before {
+  transform: rotate(0);
+}
+
+// .rz-input:checked + .rz-card::before {
+//   transform: rotate(0);
+// }
+.rz-input:checked + .rz-card .rz-description {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+
+// ------------spoller-faq-
+.rz-faq {
+  max-width: 500px;
+  margin: 20px auto;
+}
+.rz-fag-item {
+  background-color: $accent100;
+  border: 2px solid;
+  border-color: $accent;
+  margin: 5px 0;
+}
+.rz-faq-title {
+  position: relative;
+  display: block;
+  text-align: left;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+  padding: 10px;
+}
+.rz-faq-title::before {
+  position: absolute;
+  content: "";
+  background: url("https://content2.rozetka.com.ua/files/images/original/534927611.png") center/ contain no-repeat;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%) rotate(180deg);
+  width: 10px;
+  height: 10px;
+  transition: transform 0.3s;
+}
+
+.rz-faq-input {
+  width: 0;
+  height: 0;
+  -webkit-appearance: none;
+  appearance: none;
+  position: absolute;
+}
+
+.rz-faq-input:checked ~ .rz-faq-text {
+  display: block;
+}
+.rz-faq-input:checked ~ .rz-faq-title::before {
+  transform: rotate(0deg);
+}
+
+.rz-faq-text {
+  display: none;
+  padding: 10px;
+  text-align: left;
+}
+.rz-faq-p {
+}
+
+// -----------------
+
+// .rz-faq {
+//   max-width: 500px;
+//   margin: 0 auto;
+//   text-align: left;
+// }
+// .rz-fag-item {
+//   background-color: $accent100;
+//   border: 2px solid;
+//   border-color: $accent;
+//   margin: 5px 0;
+// }
+// .rz-fag-item:not(:last-child) {
+//   margin-bottom: toRem(16);
+// }
+// .rz-faq-input {
+//   position: absolute;
+//   width: 0;
+//   height: 0;
+//   appearance: none;
+// }
+// .rz-faq-input:checked ~ .rz-faq-text {
+//   display: block;
+// }
+// .rz-faq-title {
+//   position: relative;
+//   display: block;
+//   text-align: left;
+//   font-weight: 700;
+//   text-transform: uppercase;
+//   cursor: pointer;
+//   padding: 10px;
+// }
+// .rz-faq-title::before {
+//   position: absolute;
+//   content: "";
+//   background: url("https://content2.rozetka.com.ua/files/images/original/534927611.png") center/ contain no-repeat;
+//   right: 5px;
+//   top: 50%;
+//   transform: translateY(-50%) rotate(180deg);
+//   width: 20px;
+//   height: 20px;
+// }
+// .rz-faq-text {
+//   padding: toRem(8);
+//   display: none;
+// }
+// .rz-faq-p {
+// }
+
+// -----------------
+// input[class="rz-spl__input"] + label {
+//   padding-left: toRem(8);
+// }
+// input[class="rz-spl__input"] + label::before {
+//   display: none;
+// }
+.rz-spl {
+  max-width: 500px;
+  margin: 0 auto;
+  text-align: left;
+
+  // .rz-spl__tm
+  &__tm {
+    background-color: $accent100;
+    border: 2px solid;
+    border-color: $accent;
+    margin: 5px 0;
+    &:not(:last-child) {
+      margin-bottom: toRem(16);
+    }
+  }
+  // .rz-spl__input
+  &__input {
+    position: absolute;
+    width: 0;
+    height: 0;
+    appearance: none;
+
+    &:checked ~ .rz-spl__ttl {
+      color: $white;
+      &::after {
+        transform: translateY(-50%) rotate(0deg);
+      }
+    }
+    &:checked ~ .rz-spl__lst {
+      display: block;
+    }
+  }
+
+  // .rz-spl__ttl
+  &__ttl {
+    position: relative;
+    display: block;
+    padding: toRem(8);
+    color: $text;
+    cursor: pointer;
+    transition: color 0.3s ease 0s;
+
+    &::after {
+      position: absolute;
+      content: "";
+      background: url("https://content2.rozetka.com.ua/files/images/original/534927611.png") center/ contain no-repeat;
+      right: 5px;
+      top: 50%;
+      transform: translateY(-50%) rotate(180deg);
+      width: 20px;
+      height: 20px;
+      transition: all 0.3s;
+    }
+
+    @media (any-hover: hover) {
+      &:hover {
+        // color: $white;
+      }
+    }
+  }
+
+  // .rz-spl__lst
+  &__lst {
+    padding: toRem(8);
+    display: none;
+  }
+  // .rz-spl__itm
+  &__itm {
+    &:not(:last-child) {
+      margin-bottom: toRem(8);
+    }
+  }
+}
+// ---------
+rz-spl {
+  max-width: 500px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.rz-spl__tm {
+  background-color: #e9f8ff; /* $accent100 */
+  border: 2px solid #2cb2e9; /* $accent */
+  margin: 5px 0;
+}
+
+.rz-spl__tm:not(:last-child) {
+  margin-bottom: 16px;
+}
+
+details {
+  position: relative;
+  margin: 0;
+  padding: 0;
+}
+
+details[open] .rz-spl__ttl {
+  color: #fff; /* $white */
+}
+details[open] .rz-spl__ttl::after {
+  transform: translateY(-50%) rotate(0deg);
+}
+
+/* summary styles */
+.rz-spl__ttl,
+details > summary.rz-spl__ttl {
+  position: relative;
+  display: block;
+  padding: 8px;
+  color: #333; /* $text */
+  cursor: pointer;
+  list-style: none;
+  outline: none;
+  user-select: none;
+  transition: color 0.3s ease 0s;
+}
+.rz-spl__ttl::after,
+details > summary.rz-spl__ttl::after {
+  position: absolute;
+  content: "";
+  background: url("https://content2.rozetka.com.ua/files/images/original/534927611.png") center/ contain no-repeat;
+  right: 5px;
+  top: 50%;
+  transform: translateY(-50%) rotate(180deg);
+  width: 20px;
+  height: 20px;
+  transition: all 0.3s;
+}
+
+details[open] .rz-spl__ttl::after {
+  transform: translateY(-50%) rotate(0deg);
+}
+
+@media (any-hover: hover) {
+  .rz-spl__ttl:hover {
+    /* color: #fff; */
+  }
+}
+
+/* Accordion content */
+.rz-spl__lst {
+  padding: 8px;
+  display: block;
+  animation: fade-in 0.35s both;
+}
+
+.rz-spl__itm:not(:last-child) {
+  margin-bottom: 8px;
+}
+
+/* Приховати маркер details по замовчуванню */
+details > summary.rz-spl__ttl {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+details > summary::marker {
+  content: "";
+}
+
+/* Можна додати плавне відкриття (ключ)*/
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

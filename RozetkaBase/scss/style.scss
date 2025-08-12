@@ -1,0 +1,50 @@
+@use "sass:math";
+@import "_mixins";
+@import "_common";
+// @import "_sliderClassic";
+// @import "_sliderClassicSamsung";
+// @import "_spoiler";
+
+/*
+===========delete=============
+*/
+html,
+body {
+  height: 100%;
+  min-width: 300px;
+}
+/*
+===========delete=============
+*/
+.rz-wrap {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+
+  // .rz-wrap__container
+  &__container {
+    font-family: Rozetka, Arial, Helvetica, FreeSans, "Liberation Sans", "Nimbus Sans", "Nimbus Sans L", sans-serif;
+    max-width: toRem(1536);
+    width: 100%;
+    // @include adaptiveValue("padding-top", 40, 8);
+    // @include adaptiveValue("padding-bottom", 40, 8);
+    margin: 0 auto;
+    text-align: center;
+    font-size: toRem(16);
+    font-weight: 300;
+    line-height: 1.2;
+    color: $black;
+    background-color: $white;
+    color-scheme: only light;
+    overflow: hidden;
+  }
+}
+
+// ------------a-
+// ------------b-
+// ------------c-
+// ------------d-
+// ------------e-
+// ------------f-
+// ------------g-

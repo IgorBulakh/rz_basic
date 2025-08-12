@@ -1,0 +1,199 @@
+//----------------------------samsung-------------------------
+// ======================classicSlider==============================
+
+[class*="rz-slr__in"] {
+  display: none;
+}
+
+label[class*="rz-slr__"] {
+  cursor: pointer;
+}
+
+.rz-slr {
+  position: relative;
+  padding: toRem(16);
+  text-align: center;
+  // max-width: 650px;
+  margin: 0 auto;
+}
+.rz-slr__in {
+}
+.rz-slr__slrs {
+  &:not(:last-child) {
+    margin-bottom: toRem(16);
+  }
+}
+
+.rz-slr__flw {
+  width: 100%;
+  // margin: 0 auto;
+  overflow: hidden;
+}
+.rz-slr__inner {
+  display: flex;
+  align-items: center;
+  width: 300%;
+
+  transition: all 800ms cubic-bezier(0.77, 0, 0.175, 1);
+}
+.rz-slr__sld {
+  width: 100%;
+  padding-left: toRem(32);
+  padding-right: toRem(32);
+  @include adaptiveValue("padding-left", 48, 8);
+  @include adaptiveValue("padding-right", 48, 8);
+}
+
+.rz-slr__ibg {
+  position: relative;
+  flex: 0 1 50%;
+  display: flex;
+  padding-bottom: 70%;
+  overflow: hidden;
+}
+
+.rz-slr__ibg img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.rz-slr__cnt {
+  color: $white;
+  text-align: left;
+  & > * {
+    margin-bottom: toRem(16);
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+}
+
+.rz-slr__ttl {
+  @include adaptiveValue("font-size", 32, 16);
+  font-weight: 700;
+}
+
+.rz-slr__sttl {
+  @include adaptiveValue("font-size", 24, 16);
+  font-weight: 700;
+}
+
+.rz-slr__text {
+  @include adaptiveValue("font-size", 16, 12);
+}
+
+.rz-slr__rws {
+  position: absolute;
+  top: 95%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 50%;
+  z-index: 2;
+}
+
+.rz-slr__rw {
+  height: 30px;
+  width: 30px;
+  cursor: pointer;
+  transition: opacity 0.2s ease-out;
+  filter: drop-shadow(3px 3px 5px #00000080);
+  opacity: 0.6;
+}
+
+// #switch1:checked ~ .rz-slr__rws .rz-slr__rw:nth-child(3),
+#switch2:checked ~ .rz-slr__rws .rz-slr__rw:nth-child(1),
+#switch3:checked ~ .rz-slr__rws .rz-slr__rw:nth-child(2) {
+  background: url("https://content2.rozetka.com.ua/files/images/original/496632881.png") center / contain no-repeat;
+  float: left;
+  margin-left: -6%;
+  display: block;
+  transform: rotate(180deg);
+}
+
+#switch1:checked ~ .rz-slr__rws .rz-slr__rw:nth-child(2),
+#switch2:checked ~ .rz-slr__rws .rz-slr__rw:nth-child(3),
+// #switch3:checked ~ .rz-slr__rws .rz-slr__rw:nth-child(1)
+{
+  background: url("https://content2.rozetka.com.ua/files/images/original/496632881.png") center / contain no-repeat;
+  float: right;
+  margin-right: -6%;
+  display: block;
+}
+
+#switch1:checked ~ .rz-slr__slrs .rz-slr__inner {
+  margin-left: 0;
+}
+#switch2:checked ~ .rz-slr__slrs .rz-slr__inner {
+  margin-left: -100%;
+}
+#switch3:checked ~ .rz-slr__slrs .rz-slr__inner {
+  margin-left: -200%;
+}
+
+.rz-slr__text {
+  color: #dcdcdc;
+  font-weight: 700;
+  line-height: 2;
+  &:not(:last-child) {
+    margin-bottom: toRem(16);
+  }
+}
+.rz-slr__dts {
+  margin: 2% 0 0;
+  text-align: center;
+  padding: 4px 8px;
+  background-color: #dcdcdc;
+  display: inline-flex;
+  gap: 16px;
+  border-radius: 16px;
+}
+.rz-slr__dt {
+  display: inline-block;
+  width: toRem(8);
+  height: toRem(8);
+  opacity: 0.6;
+  transition: opacity 0.3s;
+  border-radius: 50%;
+  background-color: $black;
+}
+
+.rz-slr__dt:hover {
+  opacity: 1;
+}
+#switch1:checked ~ .rz-slr__dts label:nth-child(1),
+#switch2:checked ~ .rz-slr__dts label:nth-child(2),
+#switch3:checked ~ .rz-slr__dts label:nth-child(3) {
+  opacity: 1;
+}
+
+@media (min-width: toEm(576)) {
+}
+
+@media (min-width: toEm(768)) {
+  .rz-slr__flw {
+    width: 80%;
+    margin: 0 auto;
+    overflow: hidden;
+  }
+  .rz-slr__rws {
+    width: 80%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .rz-slr__rw {
+    width: 40px;
+    height: 40px;
+  }
+  .rz-slr__dts {
+    padding: 8px 16px;
+  }
+  .rz-slr__dt {
+    width: toRem(16);
+    height: toRem(16);
+  }
+}
